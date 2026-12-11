@@ -3,72 +3,192 @@
     "id": "faq_hours",
     "category": "hours",
     "question": "What are the clinic's operating hours?",
-    "answer": "Harborview Medical Clinic is open Monday through Friday from 8:00 AM to 6:00 PM, and Saturday from 9:00 AM to 2:00 PM. We are closed on Sundays and major federal holidays."
+    "answer": "Harborview Medical Clinic is open Monday through Friday from 8:00 AM to 6:00 PM, and Saturday from 9:00 AM to 2:00 PM. We are closed on Sundays and major federal holidays.",
+    "translations": {
+      "te": {
+        "question": "క్లినిక్ పనివేళలు ఏమిటి?",
+        "answer": "హార్బర్‌వ్యూ మెడికల్ క్లినిక్ సోమవారం నుండి శుక్రవారం వరకు ఉదయం 8:00 AM నుండి సాయంత్రం 6:00 PM వరకు, మరియు శనివారం ఉదయం 9:00 AM నుండి మధ్యాహ్నం 2:00 PM వరకు తెరిచి ఉంటుంది. ఆదివారాలు మరియు ప్రధాన జాతీయ సెలవు దినాలలో క్లినిక్ మూసివేయబడుతుంది."
+      },
+      "hi": {
+        "question": "क्लिनिक के खुलने का समय क्या है?",
+        "answer": "हार्बरव्यू मेडिकल क्लिनिक सोमवार से शुक्रवार सुबह 8:00 AM से शाम 6:00 PM तक और शनिवार को सुबह 9:00 AM से दोपहर 2:00 PM तक खुला रहता है। रविवार और प्रमुख राष्ट्रीय अवकाशों पर क्लिनिक बंद रहता है।"
+      }
+    }
   },
   {
     "id": "faq_cancellation",
     "category": "policy",
     "question": "What is your appointment cancellation and rescheduling policy?",
-    "answer": "You may cancel or reschedule an appointment up to 24 hours before your scheduled time at no charge. Cancellations made within 24 hours of the visit or no-shows incur a $25 late cancellation fee."
+    "answer": "You may cancel or reschedule an appointment up to 24 hours before your scheduled time at no charge. Cancellations made within 24 hours of the visit or no-shows incur a $25 late cancellation fee.",
+    "translations": {
+      "te": {
+        "question": "అపాయింట్‌మెంట్ రద్దు మరియు రీషెడ్యూల్ విధానం ఏమిటి?",
+        "answer": "మీరు మీ నిర్ణీత సమయానికి 24 గంటల ముందు వరకు ఎటువంటి రుసుము లేకుండా అపాయింట్‌మెంట్‌ను రద్దు చేయవచ్చు లేదా రీషెడ్యూల్ చేయవచ్చు. 24 గంటలలోపు రద్దు చేస్తే లేదా హాజరుకాకపోతే $25 ఆలస్య రద్దు రుసుము వర్తిస్తుంది."
+      },
+      "hi": {
+        "question": "अपॉइंटमेंट रद्द करने और रीशेड्यूल करने की नीति क्या है?",
+        "answer": "आप अपने निर्धारित समय से 24 घंटे पहले तक बिना किसी शुल्क के अपॉइंटमेंट रद्द या रीशेड्यूल कर सकते हैं। 24 घंटे के भीतर रद्द करने या न आने पर $25 का विलंब रद्दीकरण शुल्क लागू होता है।"
+      }
+    }
   },
   {
     "id": "faq_insurance",
     "category": "billing",
     "question": "Which health insurance plans do you accept?",
-    "answer": "We accept most major insurance plans including Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare, Medicare, and Kaiser PPO. Please bring your physical or digital insurance card and photo ID to your visit."
+    "answer": "We accept most major insurance plans including Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare, Medicare, and Kaiser PPO. Please bring your physical or digital insurance card and photo ID to your visit.",
+    "translations": {
+      "te": {
+        "question": "మీరు ఏ ఆరోగ్య బీమా పథకాలను అంగీకరిస్తారు?",
+        "answer": "మేము Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare, Medicare, మరియు Kaiser PPO వంటి ప్రధాన బీమా పథకాలను అంగీకరిస్తాము. దయచేసి మీ సందర్శనకు భౌతిక లేదా డిజిటల్ బీమా కార్డు మరియు ఫోటో గుర్తింపు కార్డును తీసుకురండి."
+      },
+      "hi": {
+        "question": "आप कौन-कौन से स्वास्थ्य बीमा प्लान स्वीकार करते हैं?",
+        "answer": "हम Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare, Medicare और Kaiser PPO सहित अधिकांश प्रमुख बीमा प्लान स्वीकार करते हैं। कृपया अपनी विजिट के समय अपना भौतिक या डिजिटल बीमा कार्ड और फोटो पहचान पत्र साथ लाएँ।"
+      }
+    }
   },
   {
     "id": "faq_parking",
     "category": "location",
     "question": "Where is parking located and is it validated?",
-    "answer": "Patient parking is available in the underground Harborview Garage on 4th Street. We validate parking for up to 2 hours at the front check-in desk. The clinic is also two blocks from Central Station."
+    "answer": "Patient parking is available in the underground Harborview Garage on 4th Street. We validate parking for up to 2 hours at the front check-in desk. The clinic is also two blocks from Central Station.",
+    "translations": {
+      "te": {
+        "question": "పార్కింగ్ ఎక్కడ ఉంది మరియు దానికి వాలిడేషన్ ఉందా?",
+        "answer": "4వ వీధిలోని భూగర్భ Harborview Garage లో రోగుల పార్కింగ్ అందుబాటులో ఉంది. ఫ్రంట్ చెక్-ఇన్ డెస్క్ వద్ద గరిష్టంగా 2 గంటల వరకు పార్కింగ్ వాలిడేట్ చేయబడుతుంది. క్లినిక్ సెంట్రల్ స్టేషన్ నుండి రెండు బ్లాకుల దూరంలో ఉంది."
+      },
+      "hi": {
+        "question": "पार्किंग कहाँ है और क्या इसे वैलिडेट किया जाता है?",
+        "answer": "4th Street पर स्थित भूमिगत Harborview Garage में मरीजों के लिए पार्किंग उपलब्ध है। हम फ्रंट चेक-इन डेस्क पर 2 घंटे तक की पार्किंग वैलिडेट करते हैं। क्लिनिक सेंट्रल स्टेशन से दो ब्लॉक की दूरी पर है।"
+      }
+    }
   },
   {
     "id": "faq_telehealth",
     "category": "services",
     "question": "Do you offer telehealth or virtual video visits?",
-    "answer": "Yes, telehealth video consultations are available for follow-up visits, prescription renewals, mental health check-ins, and minor urgent care. Telehealth visits must be booked at least 2 hours in advance."
+    "answer": "Yes, telehealth video consultations are available for follow-up visits, prescription renewals, mental health check-ins, and minor urgent care. Telehealth visits must be booked at least 2 hours in advance.",
+    "translations": {
+      "te": {
+        "question": "మీరు టెలిహెల్త్ లేదా వర్చువల్ వీడియో కన్సల్టేషన్లు అందిస్తున్నారా?",
+        "answer": "అవును, ఫాలో-అప్ సందర్శనలు, ప్రిస్క్రిప్షన్ పునరుద్ధరణలు, మానసిక ఆరోగ్య చెక్-ఇన్లు మరియు చిన్న అత్యవసర సంరక్షణ కోసం టెలిహెల్త్ వీడియో కన్సల్టేషన్లు అందుబాటులో ఉన్నాయి. టెలిహెల్త్ అపాయింట్‌మెంట్‌ను కనీసం 2 గంటల ముందు బుక్ చేయాలి."
+      },
+      "hi": {
+        "question": "क्या आप टेलीहेल्थ या वर्चुअल वीडियो कंसल्टेशन की सुविधा देते हैं?",
+        "answer": "हाँ, फॉलो-अप विजिट, प्रिस्क्रिप्शन रिन्यूअल, मानसिक स्वास्थ्य चेक-इन और मामूली तत्काल देखभाल के लिए टेलीहेल्थ वीडियो परामर्श उपलब्ध हैं। टेलीहेल्थ विजिट कम से कम 2 घंटे पहले बुक की जानी चाहिए।"
+      }
+    }
   },
   {
     "id": "faq_labs",
     "category": "services",
     "question": "How long does it take to get lab and blood test results?",
-    "answer": "Routine blood panels and urinalysis results are typically available within 24 to 48 hours in your patient portal. Specialized pathology or imaging reports may take 3 to 5 business days."
+    "answer": "Routine blood panels and urinalysis results are typically available within 24 to 48 hours in your patient portal. Specialized pathology or imaging reports may take 3 to 5 business days.",
+    "translations": {
+      "te": {
+        "question": "ల్యాబ్ మరియు రక్త పరీక్షల ఫలితాలు రావడానికి ఎంత సమయం పడుతుంది?",
+        "answer": "సాధారణ రక్త పరీక్షలు మరియు మూత్ర పరీక్ష ఫలితాలు సాధారణంగా 24 నుండి 48 గంటలలోపు మీ పేషెంట్ పోర్టల్‌లో అందుబాటులో ఉంటాయి. ప్రత్యేక పాథాలజీ లేదా ఇమేజింగ్ నివేదికలకు 3 నుండి 5 పని దినాలు పట్టవచ్చు."
+      },
+      "hi": {
+        "question": "लैब और खून की जांच के परिणाम आने में कितना समय लगता है?",
+        "answer": "नियमित ब्लड पैनल और यूरिनलिसिस के परिणाम आमतौर पर 24 से 48 घंटों के भीतर आपके पेशेंट पोर्टल में उपलब्ध हो जाते हैं। विशेष पैथोलॉजी या इमेजिंग रिपोर्ट में 3 से 5 कार्यदिवस लग सकते हैं।"
+      }
+    }
   },
   {
     "id": "faq_new_patient",
     "category": "appointments",
     "question": "What should new patients bring to their first appointment?",
-    "answer": "New patients should arrive 15 minutes early and bring a government-issued photo ID, insurance card, a list of current medications, and any recent medical records or referral forms."
+    "answer": "New patients should arrive 15 minutes early and bring a government-issued photo ID, insurance card, a list of current medications, and any recent medical records or referral forms.",
+    "translations": {
+      "te": {
+        "question": "కొత్త రోగులు తమ మొదటి అపాయింట్‌మెంట్‌కు ఏమి తీసుకురావాలి?",
+        "answer": "కొత్త రోగులు 15 నిమిషాలు ముందుగా రావాలి మరియు ప్రభుత్వ ఫోటో గుర్తింపు కార్డు, బీమా కార్డు, ప్రస్తుతం వాడుతున్న మందుల జాబితా, మరియు ఇటీవలి వైద్య రికార్డులు లేదా రిఫరల్ ఫారాలను తీసుకురావాలి."
+      },
+      "hi": {
+        "question": "नए मरीजों को अपनी पहली अपॉइंटमेंट पर क्या लाना चाहिए?",
+        "answer": "नए मरीजों को 15 मिनट पहले आना चाहिए और सरकारी फोटो पहचान पत्र, बीमा कार्ड, वर्तमान दवाओं की सूची, और हाल के मेडिकल रिकॉर्ड या रेफरल फॉर्म साथ लाने चाहिए।"
+      }
+    }
   },
   {
     "id": "faq_prescriptions",
     "category": "services",
     "question": "How do I request a prescription refill?",
-    "answer": "Prescription refill requests can be submitted through your pharmacy or by messaging your doctor. Standard refills are processed within 1 business day. Controlled substances require an in-person or video evaluation."
+    "answer": "Prescription refill requests can be submitted through your pharmacy or by messaging your doctor. Standard refills are processed within 1 business day. Controlled substances require an in-person or video evaluation.",
+    "translations": {
+      "te": {
+        "question": "నేను ప్రిస్క్రిప్షన్ రీఫిల్ కోసం ఎలా అభ్యర్థించాలి?",
+        "answer": "ప్రిస్క్రిప్షన్ రీఫిల్ అభ్యర్థనలను మీ ఫార్మసీ ద్వారా లేదా మీ డాక్టర్‌కు మెసేజ్ పంపడం ద్వారా సమర్పించవచ్చు. సాధారణ రీఫిల్స్ 1 పని దినంలో ప్రాసెస్ చేయబడతాయి. నియంత్రిత మందులకు ప్రత్యక్ష లేదా వీడియో పరీక్ష అవసరం."
+      },
+      "hi": {
+        "question": "मैं प्रिस्क्रिप्शन रिफिल का अनुरोध कैसे करूँ?",
+        "answer": "प्रिस्क्रिप्शन रिफिल के अनुरोध आपकी फ़ार्मेसी के माध्यम से या आपके डॉक्टर को संदेश भेजकर किए जा सकते हैं। सामान्य रिफिल 1 कार्यदिवस के भीतर प्रोसेस हो जाते हैं। नियंत्रित दवाओं के लिए व्यक्तिगत या वीडियो मूल्यांकन आवश्यक है।"
+      }
+    }
   },
   {
     "id": "faq_emergency",
     "category": "safety",
     "question": "What should I do in a medical emergency?",
-    "answer": "Harborview Medical Clinic is an outpatient clinic and does not provide emergency room services. If you are experiencing chest pain, severe shortness of breath, or a life-threatening emergency, call 911 or go to the nearest emergency department immediately."
+    "answer": "Harborview Medical Clinic is an outpatient clinic and does not provide emergency room services. If you are experiencing chest pain, severe shortness of breath, or a life-threatening emergency, call 911 or go to the nearest emergency department immediately.",
+    "translations": {
+      "te": {
+        "question": "వైద్య అత్యవసర పరిస్థితిలో నేను ఏమి చేయాలి?",
+        "answer": "హార్బర్‌వ్యూ మెడికల్ క్లినిక్ ఒక అవుట్‌పేషెంట్ క్లినిక్ మరియు అత్యవసర గది సేవలను అందించదు. మీకు ఛాతీ నొప్పి, తీవ్రమైన శ్వాస ఆడకపోవడం లేదా ప్రాణాపాయ పరిస్థితి ఉంటే వెంటనే 911 కు కాల్ చేయండి లేదా సమీపంలోని అత్యవసర విభాగానికి వెళ్ళండి."
+      },
+      "hi": {
+        "question": "चिकित्सा आपातकाल की स्थिति में मुझे क्या करना चाहिए?",
+        "answer": "हार्बरव्यू मेडिकल क्लिनिक एक आउटपेशेंट क्लिनिक है और आपातकालीन कक्ष सेवाएँ प्रदान नहीं करता है। यदि आपको सीने में दर्द, गंभीर सांस की तकलीफ या जानलेवा आपात स्थिति है, तो तुरंत 911 पर कॉल करें या नजदीकी आपातकालीन विभाग में जाएँ।"
+      }
+    }
   },
   {
     "id": "faq_pediatrics",
     "category": "services",
     "question": "Do you see pediatric patients and offer childhood vaccinations?",
-    "answer": "Yes, our Pediatrics department sees patients from birth through age 18 for well-child checkups, school physicals, sick visits, and CDC-recommended childhood immunizations."
+    "answer": "Yes, our Pediatrics department sees patients from birth through age 18 for well-child checkups, school physicals, sick visits, and CDC-recommended childhood immunizations.",
+    "translations": {
+      "te": {
+        "question": "మీరు పిల్లలకు చికిత్స మరియు చిన్ననాటి టీకాలు అందిస్తారా?",
+        "answer": "అవును, మా పీడియాట్రిక్స్ విభాగం పుట్టినప్పటి నుండి 18 ఏళ్ల వయస్సు వరకు పిల్లలకు ఆరోగ్య పరీక్షలు, స్కూల్ ఫిజికల్స్, అనారోగ్య సందర్శనలు మరియు CDC సిఫార్సు చేసిన టీకాలను అందిస్తుంది."
+      },
+      "hi": {
+        "question": "क्या आप बाल रोगियों को देखते हैं और बचपन के टीके लगाते हैं?",
+        "answer": "हाँ, हमारा बाल रोग (Pediatrics) विभाग जन्म से 18 वर्ष की आयु तक के बच्चों के लिए नियमित स्वास्थ्य जांच, स्कूल फिजिकल, बीमारी की जांच और CDC द्वारा अनुशंसित टीकाकरण सेवाएँ प्रदान करता है।"
+      }
+    }
   },
   {
     "id": "faq_copay",
     "category": "billing",
     "question": "When are copays due and what payment methods are accepted?",
-    "answer": "Copays and self-pay balances are collected at check-in. We accept credit/debit cards, HSA/FSA cards, Apple Pay, and Google Pay. Cash is not accepted at the front desk."
+    "answer": "Copays and self-pay balances are collected at check-in. We accept credit/debit cards, HSA/FSA cards, Apple Pay, and Google Pay. Cash is not accepted at the front desk.",
+    "translations": {
+      "te": {
+        "question": "కోపేలు ఎప్పుడు చెల్లించాలి మరియు ఏ చెల్లింపు పద్ధతులు అంగీకరించబడతాయి?",
+        "answer": "కోపేలు మరియు సెల్ఫ్-పే బకాయిలు చెక్-ఇన్ సమయంలో వసూలు చేయబడతాయి. మేము క్రెడిట్/డెబిట్ కార్డులు, HSA/FSA కార్డులు, Apple Pay మరియు Google Pay అంగీకరిస్తాము. ఫ్రంట్ డెస్క్ వద్ద నగదు అంగీకరించబడదు."
+      },
+      "hi": {
+        "question": "कोपे (copay) कब देय होता है और कौन से भुगतान तरीके स्वीकार किए जाते हैं?",
+        "answer": "कोपे और सेल्फ-पे राशि चेक-इन के समय ली जाती है। हम क्रेडिट/डेबिट कार्ड, HSA/FSA कार्ड, Apple Pay और Google Pay स्वीकार करते हैं। फ्रंट डेस्क पर नकद स्वीकार नहीं किया जाता है।"
+      }
+    }
   },
   {
     "id": "faq_records",
     "category": "policy",
     "question": "How can I request copies of my medical records?",
-    "answer": "You can download visit summaries and immunization records anytime from the patient portal, or submit a signed Release of Information form at the front desk for full chart transfers (processed within 5 business days)."
+    "answer": "You can download visit summaries and immunization records anytime from the patient portal, or submit a signed Release of Information form at the front desk for full chart transfers (processed within 5 business days).",
+    "translations": {
+      "te": {
+        "question": "నా వైద్య రికార్డుల కాపీలను నేను ఎలా అభ్యర్థించగలను?",
+        "answer": "మీరు ఎప్పుడైనా పేషెంట్ పోర్టల్ నుండి సందర్శన సారాంశాలు మరియు టీకా రికార్డులను డౌన్‌లోడ్ చేసుకోవచ్చు, లేదా పూర్తి చార్ట్ బదిలీ కోసం ఫ్రంట్ డెస్క్ వద్ద సంతకం చేసిన Release of Information ఫారమ్‌ను సమర్పించవచ్చు (5 పని దినాలలో ప్రాసెస్ చేయబడుతుంది)."
+      },
+      "hi": {
+        "question": "मैं अपने मेडिकल रिकॉर्ड की प्रतियाँ कैसे मँगवा सकता हूँ?",
+        "answer": "आप पेशेंट पोर्टल से कभी भी विजिट सारांश और टीकाकरण रिकॉर्ड डाउनलोड कर सकते हैं, या पूरे चार्ट ट्रांसफर के लिए फ्रंट डेस्क पर हस्ताक्षरित Release of Information फॉर्म जमा कर सकते हैं (5 कार्यदिवसों में प्रोसेस किया जाता है)।"
+      }
+    }
   }
 ]

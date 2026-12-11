@@ -14,9 +14,11 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = 120
 
     llm_provider: str = "auto"  # "auto" | "openai" | "demo"
+    embedding_provider: str = "auto"  # "auto" | "openai" | "multilingual" | "local"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     openai_embedding_model: str = "text-embedding-3-small"
+    multilingual_embedding_model: str = "paraphrase-multilingual-MiniLM-L12-v2"
     embedding_dim: int = 384
 
     cors_origins: str = "http://localhost:5173,http://localhost:3000,http://localhost"

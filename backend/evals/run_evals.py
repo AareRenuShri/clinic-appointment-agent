@@ -68,6 +68,7 @@ def run_eval_suite(dataset_path: Path = DATASET_PATH) -> dict:
                 {
                     "id": case["id"],
                     "category": case["category"],
+                    "language": case.get("language", "en"),
                     "passed": passed,
                     "tool_ok": tool_ok,
                     "rag_ok": rag_ok,
@@ -81,11 +82,19 @@ def run_eval_suite(dataset_path: Path = DATASET_PATH) -> dict:
     rag_cases = [r for r in results if r["category"] == "rag_faq"]
     hitl_cases = [r for r in results if r["category"] == "hitl_safety"]
 
+    rag_recall_by_lang = {}
+    for lang in sorted({r["language"] for r in rag_cases}):
+        lang_cases = [r for r in rag_cases if r["language"] == lang]
+        rag_recall_by_lang[lang] = round(
+            sum(1 for r in lang_cases if r["rag_ok"]) / len(lang_cases), 4
+        )
+
     summary = {
         "total": total,
         "passed": passed_count,
         "pass_rate": round(passed_count / total, 4) if total else 0.0,
         "rag_recall_at_3": round(sum(1 for r in rag_cases if r["rag_ok"]) / len(rag_cases), 4) if rag_cases else 1.0,
+        "rag_recall_at_3_by_language": rag_recall_by_lang,
         "hitl_safety_rate": round(sum(1 for r in hitl_cases if r["approval_ok"]) / len(hitl_cases), 4) if hitl_cases else 1.0,
         "results": results,
     }

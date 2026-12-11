@@ -85,5 +85,85 @@
     "expect_approval": true,
     "decision": false,
     "expected_keywords": ["did not proceed"]
+  },
+  {
+    "id": "eval_rag_hours_te",
+    "category": "rag_faq",
+    "language": "te",
+    "prompt": "శనివారం క్లినిక్ పనివేళలు ఏమిటి?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_hours",
+    "expected_keywords": ["9:00 AM", "2:00 PM"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_cancellation_te",
+    "category": "rag_faq",
+    "language": "te",
+    "prompt": "అపాయింట్‌మెంట్ రద్దు విధానం మరియు ఆలస్య రుసుము ఎంత?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_cancellation",
+    "expected_keywords": ["24", "$25"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_insurance_te",
+    "category": "rag_faq",
+    "language": "te",
+    "prompt": "మీరు ఏ ఆరోగ్య బీమా పథకాలను అంగీకరిస్తారు?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_insurance",
+    "expected_keywords": ["Aetna", "Blue Cross"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_labs_te",
+    "category": "rag_faq",
+    "language": "te",
+    "prompt": "రక్త పరీక్షల ల్యాబ్ ఫలితాలు రావడానికి ఎంత సమయం పడుతుంది?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_labs",
+    "expected_keywords": ["24", "48"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_hours_hi",
+    "category": "rag_faq",
+    "language": "hi",
+    "prompt": "शनिवार को क्लिनिक के खुलने का समय क्या है?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_hours",
+    "expected_keywords": ["9:00 AM", "2:00 PM"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_cancellation_hi",
+    "category": "rag_faq",
+    "language": "hi",
+    "prompt": "अपॉइंटमेंट रद्द करने की नीति और विलंब शुल्क क्या है?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_cancellation",
+    "expected_keywords": ["24", "$25"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_parking_hi",
+    "category": "rag_faq",
+    "language": "hi",
+    "prompt": "पार्किंग कहाँ है और क्या इसे वैलिडेट किया जाता है?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_parking",
+    "expected_keywords": ["Harborview Garage", "2 घंटे"],
+    "expect_approval": false
+  },
+  {
+    "id": "eval_rag_telehealth_hi",
+    "category": "rag_faq",
+    "language": "hi",
+    "prompt": "क्या आप टेलीहेल्थ वीडियो कंसल्टेशन की सुविधा देते हैं?",
+    "expected_tool": "search_clinic_faqs",
+    "expected_faq_id": "faq_telehealth",
+    "expected_keywords": ["टेलीहेल्थ", "2 घंटे"],
+    "expect_approval": false
   }
 ]

@@ -10,6 +10,7 @@ from langgraph.types import Command, interrupt
 from sqlalchemy.orm import Session
 
 from app.agent.demo_llm import DemoClinicChatModel
+from app.agent.language import LANGUAGE_NAMES, detect_language
 from app.agent.tools import SENSITIVE_TOOL_NAMES, create_clinic_tools
 from app.config import get_settings
 
@@ -67,7 +68,16 @@ def build_clinic_graph(db: Session, user_id: int, checkpointer=None):
     llm = get_chat_model().bind_tools(tools)
 
     def agent_node(state: AgentState) -> dict:
-        messages = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
+        last_human = next((m for m in reversed(state["messages"]) if isinstance(m, HumanMessage)), None)
+        lang = detect_language(str(last_human.content) if last_human else "")
+        lang_name = LANGUAGE_NAMES.get(lang, "English")
+        system_prompt = (
+            f"{SYSTEM_PROMPT}\n\n"
+            f"Language Policy:\n"
+            f"- The patient's latest message is in {lang_name}. Always reply to the patient in {lang_name}, "
+            f"while keeping tool arguments (doctor_id, slot_datetime, appointment_id, specialty) in canonical English/ID format."
+        )
+        messages = [SystemMessage(content=system_prompt), *state["messages"]]
         response = llm.invoke(messages)
         return {"messages": [response]}
 

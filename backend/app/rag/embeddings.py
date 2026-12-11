@@ -1,3 +1,4 @@
+from functools import lru_cache
 import hashlib
 import math
 import re
@@ -18,8 +19,9 @@ class LocalHashEmbeddings:
         self.dim = dim
 
     def _tokenize(self, text: str) -> list[str]:
-        cleaned = re.sub(r"[^a-z0-9\s]", " ", text.lower())
-        words = [w for w in cleaned.split() if len(w) > 1]
+        # Keep Latin, Devanagari (Hindi), and Telugu characters including combining marks
+        cleaned = re.sub(r"[^\w\s\u0900-\u097f\u0c00-\u0c7f]", " ", text.lower(), flags=re.UNICODE)
+        words = [w for w in cleaned.split() if len(w) > 1 or any(ord(c) > 127 for c in w)]
         bigrams = [f"{words[i]}_{words[i + 1]}" for i in range(len(words) - 1)]
         trigrams = []
         for w in words:
@@ -70,11 +72,44 @@ class OpenAIEmbeddingAdapter:
         return self._client.embed_query(text)
 
 
+@lru_cache(maxsize=2)
+def _load_sentence_transformer(model_name: str):
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(model_name)
+
+
+class MultilingualSentenceTransformerEmbeddings:
+    """384-dim multilingual embeddings (e.g. paraphrase-multilingual-MiniLM-L12-v2) for EN/TE/HI RAG."""
+
+    def __init__(self, model_name: str = "paraphrase-multilingual-MiniLM-L12-v2", dim: int = 384):
+        self.model_name = model_name
+        self.dim = dim
+        self._model = _load_sentence_transformer(model_name)
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        vectors = self._model.encode(texts, normalize_embeddings=True)
+        return [vec[: self.dim].tolist() for vec in vectors]
+
+    def embed_query(self, text: str) -> list[float]:
+        vec = self._model.encode([text], normalize_embeddings=True)[0]
+        return vec[: self.dim].tolist()
+
+
 def get_embedding_provider() -> EmbeddingProvider:
     settings = get_settings()
+    provider = settings.embedding_provider.lower()
+
+    if provider == "local":
+        return LocalHashEmbeddings(dim=settings.embedding_dim)
+
     use_openai = (
-        settings.llm_provider == "openai"
-        or (settings.llm_provider == "auto" and bool(settings.openai_api_key))
+        provider == "openai"
+        or (
+            provider == "auto"
+            and settings.llm_provider in ("auto", "openai")
+            and bool(settings.openai_api_key)
+        )
     )
     if use_openai and settings.openai_api_key:
         return OpenAIEmbeddingAdapter(
@@ -82,4 +117,21 @@ def get_embedding_provider() -> EmbeddingProvider:
             model=settings.openai_embedding_model,
             dim=settings.embedding_dim,
         )
+
+    if provider == "multilingual":
+        return MultilingualSentenceTransformerEmbeddings(
+            model_name=settings.multilingual_embedding_model,
+            dim=settings.embedding_dim,
+        )
+
+    if provider == "auto":
+        try:
+            return MultilingualSentenceTransformerEmbeddings(
+                model_name=settings.multilingual_embedding_model,
+                dim=settings.embedding_dim,
+            )
+        except Exception:
+            # Graceful fallback when sentence-transformers or HuggingFace weights are unavailable offline
+            return LocalHashEmbeddings(dim=settings.embedding_dim)
+
     return LocalHashEmbeddings(dim=settings.embedding_dim)
