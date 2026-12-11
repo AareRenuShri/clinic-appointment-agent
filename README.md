@@ -7,7 +7,7 @@
 ![React](https://img.shields.io/badge/React-18%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-Compose%20%2B%20nginx-2496ED?logo=docker&logoColor=white)
 
-An **AI-first clinic appointment and FAQ assistant** powered by a stateful **LangGraph** agent with **Human-in-the-Loop (HITL) approval gates**, **pgvector RAG** over clinic policies, **JWT-authenticated FastAPI**, **PostgreSQL**, a minimal **React + TypeScript** chat UI, **Docker Compose + nginx**, and **GitHub Actions CI**.
+An **AI-first multilingual clinic appointment and FAQ assistant** (supporting **English, Telugu, and Hindi**) powered by a stateful **LangGraph** agent with **Human-in-the-Loop (HITL) approval gates**, **pgvector RAG** (`paraphrase-multilingual-MiniLM-L12-v2`, 384-dim) over 12 trilingual clinic policies, **JWT-authenticated FastAPI**, **PostgreSQL**, a minimal **React + TypeScript** chat UI, **Docker Compose + nginx**, and **GitHub Actions CI**.
 
 ---
 
@@ -78,10 +78,11 @@ sequenceDiagram
 
 ### AI Agent Side
 - **Stateful LangGraph Orchestration** (`backend/app/agent/graph.py`): `StateGraph` with `MemorySaver` checkpointing scoped per `(user_id, thread_id)`.
+- **Multilingual Language Detection & Response** (`backend/app/agent/language.py`, `backend/app/agent/graph.py`): Detects English (`en`), Telugu (`te`), and Hindi (`hi`) from Unicode script ranges and instructs the LLM (and `DemoClinicChatModel`) to respond in the patient's language while keeping tool arguments canonical.
 - **Human-in-the-Loop Safety** (`approval_gate`): Hard interrupt before `book_appointment` and `cancel_appointment`. Rejecting an action returns a structured `rejected_by_user` tool response without touching the database.
-- **pgvector Semantic RAG** (`backend/app/rag/`): Indexes clinic FAQs (`faqs.json`) as 384-dim embeddings in PostgreSQL `pgvector` (`Vector(384)`) with cosine distance retrieval and relevance scores surfaced in the UI.
-- **Zero-Key Offline / CI Mode** (`DemoClinicChatModel`): Automatically activates when `OPENAI_API_KEY` is unset (or `LLM_PROVIDER=demo`), executing the exact same LangGraph nodes, tool calls, `interrupt()` gates, and `pgvector` RAG pipeline.
-- **Automated Eval Suite** (`backend/evals/`): 10-case evaluation dataset testing tool routing, RAG `recall@3`, and HITL safety invariants.
+- **Multilingual pgvector Semantic RAG** (`backend/app/rag/`): Indexes 12 trilingual clinic policy FAQs (`faqs.json` in English, Telugu, and Hindi) using 384-dim `paraphrase-multilingual-MiniLM-L12-v2` embeddings (`Vector(384)`) with per-language averaged indexing, cosine distance retrieval, and localized answers surfaced in the UI.
+- **Zero-Key Offline / CI Mode** (`DemoClinicChatModel` + `LocalHashEmbeddings`): Automatically activates when `OPENAI_API_KEY` is unset (or `LLM_PROVIDER=demo`), executing the exact same LangGraph nodes, tool calls, `interrupt()` gates, Unicode-aware embeddings, and localized EN/TE/HI responses.
+- **Multilingual Automated Eval Suite** (`backend/evals/`): 18-case evaluation dataset (including English, Telugu, and Hindi FAQ queries) testing tool routing, per-language RAG `recall@3`, and HITL safety invariants.
 
 ### Full-Stack Side
 - **FastAPI + JWT Auth** (`backend/app/api/routes.py`, `backend/app/services/auth.py`): `HS256` JWT tokens, `bcrypt` password hashing, and user-scoped appointment ownership checks.
@@ -96,9 +97,8 @@ sequenceDiagram
 
 | Suite | Metric | Result |
 |---|---|---|
-| `pytest -v` (API, Auth, RAG, LangGraph HITL) | Pass Rate | **9 / 9 passed** |
-| `python -m evals.run_evals` (10 scenarios) | Overall Pass Rate | **100% (10 / 10)** |
-| `evals.run_evals` — RAG | Recall@3 | **1.00** |
+| `pytest -v` (10 tests: API, Auth, Multilingual RAG, LangGraph HITL) | Suite Scope | **10 test cases** |
+| `evals.run_evals` — Multilingual RAG (13 EN/TE/HI queries) | Recall@3 (EN / TE / HI) | **1.00** (1.00 / 1.00 / 1.00 offline verification) |
 | `evals.run_evals` — HITL Safety | Approval Gate Compliance | **1.00** |
 | `npm run build` (`tsc && vite build`) | Production Bundle | **Passed** |
 
