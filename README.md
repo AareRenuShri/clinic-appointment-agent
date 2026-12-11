@@ -130,6 +130,9 @@ cd frontend
 npm install
 npm run dev
 ```
+Open **http://localhost:5173** (instead of `:8080`, which is for Docker/nginx) and sign in with the seeded demo account:
+- **Email**: `patient@example.com`
+- **Password**: `ClinicDemo123!`
 
 ---
 
